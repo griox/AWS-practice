@@ -1,0 +1,45 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowEC2ReadOnly",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:Describe*"
+        // TODO: thêm các Describe action khác nếu cần (ví dụ ec2:GetConsoleOutput)
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AllowS3ReadOnly",
+      "Effect": "Allow",
+      "Action": [
+        // TODO: liệt kê các action cho phép list bucket và đọc object
+        // Gợi ý: s3:ListAllMyBuckets, s3:ListBucket, s3:GetObject
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AllowViewOwnProfile",
+      "Effect": "Allow",
+      "Action": [
+        "iam:GetUser",
+        "iam:ListMFADevices",
+        "iam:ListAccessKeys",
+        "sts:GetCallerIdentity"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DangerousPermission",
+      "Effect": "Allow",
+      "Action": [
+        "iam:UpdateAssumeRolePolicy"
+        // ⚠️ SECURITY NOTE: action này cho phép sửa trust policy của role
+        // → đây là privilege escalation vector
+        // TODO (Bước 6): xoá Sid này sau khi nhận diện vấn đề
+      ],
+      "Resource": "arn:aws:iam::*:role/csl-iam-*"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# CloudWatch Logs Insights — Security Event Query
+# TODO: Điền vào phần trống để tìm security-relevant events
+
+fields @timestamp, eventName, userIdentity.userName, sourceIPAddress, awsRegion
+# TODO: thêm filter để chỉ lấy các event quan trọng
+# Gợi ý: | filter eventName in ["DeleteTrail", "UpdateAssumeRolePolicy", "PutBucketPolicy", "AuthorizeSecurityGroupIngress"]
+| sort @timestamp desc
+# TODO: thêm limit để chỉ lấy 50 records gần nhất

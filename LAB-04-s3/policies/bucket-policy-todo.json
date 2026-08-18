@@ -1,0 +1,38 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowAppRoleAccess",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "APP_ROLE_ARN_TODO"
+        // TODO: thay bằng ARN của csl-s3-app-role
+      },
+      "Action": [
+        // TODO: liệt kê actions cần thiết cho app (GetObject, PutObject, ListBucket)
+        // Không dùng s3:* — chỉ grant những gì app thực sự cần
+      ],
+      "Resource": [
+        "arn:aws:s3:::BUCKET_NAME_TODO",
+        "arn:aws:s3:::BUCKET_NAME_TODO/*"
+        // TODO: thay BUCKET_NAME_TODO
+      ]
+    },
+    {
+      "Sid": "DenyNonTLS",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:*",
+      "Resource": [
+        "arn:aws:s3:::BUCKET_NAME_TODO",
+        "arn:aws:s3:::BUCKET_NAME_TODO/*"
+      ],
+      "Condition": {
+        "Bool": {
+          // TODO: thêm condition deny khi không dùng HTTPS
+          // "aws:SecureTransport": "???"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# CloudWatch Logs Insights — Security Event Query (Solution)
+fields @timestamp, eventName, userIdentity.userName, sourceIPAddress, awsRegion
+| filter eventName in [
+    "DeleteTrail", "StopLogging",
+    "UpdateAssumeRolePolicy", "PutRolePolicy",
+    "PutBucketPolicy", "PutBucketPublicAccessBlock",
+    "AuthorizeSecurityGroupIngress",
+    "CreateUser", "DeleteUser", "AttachUserPolicy"
+  ]
+| sort @timestamp desc
+| limit 50
