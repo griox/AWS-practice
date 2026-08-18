@@ -29,12 +29,6 @@ Chuỗi 11 lab thực hành AWS dành cho người đã hoàn thành **AWS Cloud
 
 ---
 
-## Dòng chảy học tập tổng thể (Full Roadmap)
-
-$$\begin{matrix}
-\text{\textbf{LAB-00 $\rightarrow$ LAB-09}} & \longrightarrow & \text{\textbf{LAB-10 (Architecture Design)}} & \longrightarrow & \text{\textbf{05-capstone-project}} & \longrightarrow & \text{\textbf{06-portfolio-integration}} \\
-\text{\small (Thực hành từng service)} & & \text{\small (Thiết kế \& vẽ hệ thống)} & & \text{\small (Triển khai project hoàn chỉnh)} & & \text{\small (Đóng gói báo cáo CV)}
-\end{matrix}$$
 
 ---
 
@@ -66,8 +60,4 @@ Mọi ảnh chụp màn hình kết quả thực hành và sơ đồ kiến trú
 
 > **Chi phí cần chú ý**: NAT Gateway (~$0.045/giờ), RDS (~$0.017/giờ), GuardDuty (30 ngày free). Cleanup ngay sau lab!
 
-## Tham khảo
 
-Labs được thiết kế dựa trên:
-- **AWS Foundation** (LAB 1-9): Nền tảng IAM, EC2, VPC, S3, RDS, ECS, Lambda, ELB
-- **AWS Security** (LAB 1-8): SG/NACL, WAF, SSM, KMS, CloudTrail, GuardDuty, Security Hub, CloudWatch/Athena
