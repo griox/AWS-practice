@@ -1,4 +1,4 @@
-# LAB 07 — Monitoring: CloudTrail & CloudWatch
+# LAB 08 — Monitoring: CloudTrail & CloudWatch
 
 ## Mục tiêu
 
@@ -172,7 +172,7 @@ Nếu muốn query lịch sử dài hạn bằng SQL:
 4. CloudWatch → **Log groups** → xoá `/csl/cloudtrail`
 5. IAM → **Roles** → xoá `csl-cloudtrail-cw-role`
 
-> CloudTrail trail giữ lại — cần cho LAB 09
+> CloudTrail trail giữ lại — cần cho LAB 10
 
 ## Bonus challenge
 
@@ -180,4 +180,4 @@ Cài đặt **AWS Glue Crawler** để index CloudTrail logs trong S3 thành Glu
 
 ## Tiếp theo
 
-→ [LAB 08 — Security Controls](../LAB-08-security-controls/README.md)
+→ [LAB 09 — Security Controls](../LAB-09-security-controls/README.md)

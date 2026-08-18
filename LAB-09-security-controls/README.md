@@ -1,4 +1,4 @@
-# LAB 08 — Security Controls: WAF & Network Defense
+# LAB 09 — Security Controls: WAF & Network Defense
 
 ## Mục tiêu
 
@@ -183,4 +183,4 @@ Associate WAF WebACL với một **Application Load Balancer** (tạo ALB đơn 
 
 ## Tiếp theo
 
-→ [LAB 09 — Threat Detection](../LAB-09-threat-detection/README.md)
+→ [LAB 10 — Threat Detection & IR](../LAB-10-threat-detection-ir/README.md)

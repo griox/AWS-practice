@@ -1,35 +1,41 @@
-# Kết quả thực hành — LAB 08: Security Controls
+# Kết quả thực hành — LAB 08: Monitoring (CloudTrail & CloudWatch)
 
 **Học viên:** 
 **Ngày thực hiện:** 
 
 ---
 
-## 1. Bằng chứng 3-Tier Security Group Chaining (Web -> App -> DB)
-<!-- Dán ảnh chụp màn hình Console: Inbound rules của 3 Security Groups -->
+## 1. Bằng chứng CloudTrail gửi Log vào CloudWatch Logs Group (`/csl/cloudtrail`)
+<!-- Dán ảnh chụp màn hình Console: CloudWatch -> Log groups -> /csl/cloudtrail có log streams -->
 
 
 ---
 
-## 2. Bằng chứng cấu hình Custom Network ACL (Inbound & Outbound Ephemeral Ports)
-<!-- Dán ảnh chụp màn hình Console: VPC -> Network ACLs -> Inbound & Outbound rules -->
+## 2. Bằng chứng tạo SNS Topic & Xác nhận Email Subscription
+<!-- Dán ảnh chụp màn hình Console: SNS -> Subscriptions status Confirmed -->
 
 
 ---
 
-## 3. Bằng chứng tạo WAF IP Set (`csl-sec-blocked-ips`)
-<!-- Dán ảnh chụp màn hình Console: WAF & Shield -> IP sets -->
+## 3. Bằng chứng tạo CloudWatch Metric Filters (`DeleteTrail`, `IAMChanges`)
+<!-- Dán ảnh chụp màn hình Console: CloudWatch -> Log groups -> Tab Metric filters -->
 
 
 ---
 
-## 4. Bằng chứng cấu hình WAF WebACL với Managed Rules (SQLi, CommonRuleSet)
-<!-- Dán ảnh chụp màn hình Console: WAF & Shield -> Web ACLs -> Tab Rules -->
+## 4. Bằng chứng CloudWatch Alarm kích hoạt (`In alarm`) & Email thông báo
+<!-- Dán ảnh chụp màn hình Console: Alarms -> In alarm và ảnh chụp email nhận được từ SNS -->
 
 
 ---
 
-## ⭐ 5. Bonus Challenge (Thử thách mở rộng)
-*Đề bài: Gắn WAF WebACL vào Application Load Balancer và gửi request chứa SQL Injection để kiểm tra bị block.*
-<!-- Dán ảnh chụp màn hình Console/Terminal: WAF Sampled requests hiển thị request bị block với rule SQLi -->
+## 5. Bằng chứng Query kết quả bằng CloudWatch Logs Insights
+<!-- Dán ảnh chụp màn hình Console: Logs Insights -> Kết quả query các security events -->
+
+
+---
+
+## ⭐ 6. Bonus Challenge (Thử thách mở rộng)
+*Đề bài: Tạo Metric Filter & Alarm cho ConsoleLoginFailures HOẶC dùng AWS Glue + Athena query CloudTrail logs.*
+<!-- Dán ảnh chụp màn hình Console: Alarm ConsoleLoginFailures hoặc kết quả query SQL CloudTrail trong Athena -->
 

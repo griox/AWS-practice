@@ -1,47 +1,35 @@
-# Kết quả thực hành — LAB 09: Threat Detection
+# Kết quả thực hành — LAB 09: Security Controls (WAF & Network Defense)
 
 **Học viên:** 
 **Ngày thực hiện:** 
 
 ---
 
-## 1. Bằng chứng bật GuardDuty Detector & Data Sources
-<!-- Dán ảnh chụp màn hình Console: GuardDuty -> Settings -> Data sources Enabled -->
+## 1. Bằng chứng 3-Tier Security Group Chaining (Web -> App -> DB)
+<!-- Dán ảnh chụp màn hình Console: Inbound rules của 3 Security Groups -->
 
 
 ---
 
-## 2. Bằng chứng tạo Sample Findings trong GuardDuty
-<!-- Dán ảnh chụp màn hình Console: GuardDuty -> Findings (danh sách sample findings) -->
+## 2. Bằng chứng cấu hình Custom Network ACL (Inbound & Outbound Ephemeral Ports)
+<!-- Dán ảnh chụp màn hình Console: VPC -> Network ACLs -> Inbound & Outbound rules -->
 
 
 ---
 
-## 3. Bằng chứng Triage Finding chi tiết (Severity High)
-<!-- Dán ảnh chụp màn hình Console: Chi tiết 1 finding High severity -->
+## 3. Bằng chứng tạo WAF IP Set (`csl-sec-blocked-ips`)
+<!-- Dán ảnh chụp màn hình Console: WAF & Shield -> IP sets -->
 
 
 ---
 
-## 4. Bằng chứng tích hợp Security Hub & xem Compliance Score
-<!-- Dán ảnh chụp màn hình Console: Security Hub -> Summary & Findings từ GuardDuty -->
+## 4. Bằng chứng cấu hình WAF WebACL với Managed Rules (SQLi, CommonRuleSet)
+<!-- Dán ảnh chụp màn hình Console: WAF & Shield -> Web ACLs -> Tab Rules -->
 
 
 ---
 
-## 5. Bằng chứng EventBridge Rule tự động cảnh báo Finding High Severity
-<!-- Dán ảnh chụp màn hình Console: EventBridge -> Rules -> csl-guardduty-high-alert -->
-
-
----
-
-## 6. Bằng chứng Archive Findings sau khi xử lý
-<!-- Dán ảnh chụp màn hình Console: GuardDuty -> Tab Archived -->
-
-
----
-
-## ⭐ 7. Bonus Challenge (Thử thách mở rộng)
-*Đề bài: Thiết kế Security Incident Response Runbook cho 1 GuardDuty finding (Investigation, Containment, Remediation).*
-<!-- Dán nội dung hoặc ảnh chụp Runbook xử lý sự cố đã soạn thảo -->
+## ⭐ 5. Bonus Challenge (Thử thách mở rộng)
+*Đề bài: Gắn WAF WebACL vào Application Load Balancer và gửi request chứa SQL Injection để kiểm tra bị block.*
+<!-- Dán ảnh chụp màn hình Console/Terminal: WAF Sampled requests hiển thị request bị block với rule SQLi -->
 

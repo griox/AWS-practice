@@ -1,50 +1,47 @@
-# Kết quả thực hành — LAB 10: Cloud Architecture Design
+# Kết quả thực hành — LAB 10: Threat Detection & Incident Response (IR)
 
 **Học viên:** 
 **Ngày thực hiện:** 
 
 ---
 
-## 1. Bản vẽ Sơ đồ Kiến trúc Hệ thống (Architecture Diagram)
-*Đề bài: Thiết kế hệ thống Cổng thông tin Khách hàng (Fintech Customer Portal) bảo mật cao theo chuẩn AWS Well-Architected.*
-
-<!-- 
-Dán ảnh sơ đồ kiến trúc bạn đã vẽ từ Draw.io / Diagrams.net / Lucidchart vào đây:
-![Architecture Diagram](duong-dan-toi-anh-hoac-paste-anh-truc-tiep)
--->
+## 1. Bằng chứng GuardDuty Detector & Sample Findings
+<!-- Dán ảnh chụp màn hình Console: GuardDuty -> Findings -->
 
 
 ---
 
-## 2. Bảng kê khai Danh mục Tài nguyên AWS (Resource Inventory)
+## 2. Bằng chứng tích hợp Security Hub & xem Compliance Score
+<!-- Dán ảnh chụp màn hình Console: Security Hub -> Summary & Findings từ GuardDuty -->
 
-| Tầng (Layer) | Dịch vụ AWS sử dụng | Vị trí Subnet / Scope | Mục đích bảo mật / Vận hành |
-|---|---|---|---|
-| **Border / Edge** | AWS WAF | Regional | Chặn SQLi, XSS, DDoS trước khi vào VPC |
-| **Ingress** | Application Load Balancer | Public Subnet (AZ A & B) | Cân bằng tải HTTPS ra internet |
-| **Compute** | EC2 / Auto Scaling Group | Private Subnet (AZ A & B) | Không có Public IP, chỉ mở port từ ALB |
-| **Storage** | Amazon S3 | Regional | Private, SSE-KMS, Lifecycle 90 ngày |
-| **Database** | Amazon RDS MySQL Multi-AZ | Database Subnet (AZ A & B) | Private, chỉ mở port 3306 cho App SG |
-| **Secrets / Key** | AWS Secrets Manager | Regional | Lưu DB credentials tự động |
-| **Monitoring** | CloudTrail + CloudWatch + SNS | Regional | Audit log, Metric Alarm & Email cảnh báo |
 
 ---
 
-## 3. Thuyết minh Luồng Dữ liệu (Data Flow Walkthrough)
+## 3. Bằng chứng Hành động 1: Cô lập máy chủ EC2 (Isolation SG - Deny All)
+<!-- Dán ảnh chụp màn hình Console: Security Group csl-ir-isolation-sg không có rule và được gán vào EC2 bị nhiễm -->
 
-*Mô tả các bước từ khi người dùng gửi request cho đến khi tải file sao kê PDF thành công:*
-
-1. **Bước 1:** Khách hàng gửi request truy cập qua HTTPS $\rightarrow$ ...
-2. **Bước 2:** Traffic đi qua AWS WAF để kiểm tra $\rightarrow$ ...
-3. **Bước 3:** ALB điều hướng request vào EC2 trong Private Subnet $\rightarrow$ ...
-4. **Bước 4:** EC2 đọc dữ liệu giao dịch từ RDS Database $\rightarrow$ ...
-5. **Bước 5:** File sao kê PDF được tạo và lưu vào Amazon S3 Bucket $\rightarrow$ ...
-6. **Bước 6:** ...
 
 ---
 
-## ⭐ 4. Bonus Challenge (Thử thách mở rộng)
-*Đề bài: Bổ sung phương án Disaster Recovery (Multi-Region S3 Replication & RDS Cross-Region Read Replica).*
-<!-- Dán ảnh sơ đồ kiến trúc có bổ sung giải pháp Disaster Recovery hoặc thuyết minh phương án DR vào đây -->
+## 4. Bằng chứng Hành động 2: Đóng băng chứng cứ số (EBS Forensics Snapshot)
+<!-- Dán ảnh chụp màn hình Console: EC2 -> Snapshots -> Snapshot của instance bị cô lập -->
 
-EOF
+
+---
+
+## 5. Bằng chứng Hành động 3 & 4: Vô hiệu hoá Access Key & Thu hồi Active Sessions
+<!-- Dán ảnh chụp màn hình: Access Key Inactive và Inline Deny Policy với aws:TokenIssueTime -->
+
+
+---
+
+## 6. Bằng chứng Hành động 5: Truy vết phạm vi thiệt hại (Blast Radius) qua CloudTrail
+<!-- Dán ảnh chụp màn hình: CloudWatch Logs Insights query toàn bộ hành vi của compromised identity -->
+
+
+---
+
+## ⭐ 7. Bonus Challenge (Thử thách mở rộng)
+*Đề bài: Xây dựng kịch bản EventBridge + Lambda tự động cô lập EC2 khi GuardDuty phát hiện C2 beaconing.*
+<!-- Dán ảnh chụp màn hình EventBridge Rule, code Lambda hoặc log thực thi tự động cô lập -->
+

@@ -207,4 +207,4 @@ Bật **RDS IAM Authentication** — thay vì username/password, EC2 lấy authe
 
 ## Tiếp theo
 
-→ [LAB 07 — Monitoring](../LAB-07-monitoring/README.md)
+→ [LAB 07 — KMS & Encryption](../LAB-07-kms/README.md)

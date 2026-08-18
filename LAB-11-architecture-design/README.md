@@ -1,4 +1,4 @@
-# LAB 10 — Cloud Architecture Design: Thiết Kế & Vẽ Kiến Trúc AWS
+# LAB 11 — Cloud Architecture Design: Thiết Kế & Vẽ Kiến Trúc AWS
 
 ## Mục tiêu
 
@@ -165,7 +165,7 @@ Hãy sử dụng [Draw.io](https://app.diagrams.net) (hoặc bất kỳ công c�
 3. **Thuyết minh kiến trúc:**
    - Viết giải thích ngắn gọn: *Request từ người dùng đi qua những bước nào để tải được file sao kê PDF?*
 4. **Nộp bài:**
-   - Xuất file ảnh sơ đồ (`.png` hoặc `.jpg`) và dán vào tệp **[`work/LAB-10.md`](../work/LAB-10.md)**.
+   - Xuất file ảnh sơ đồ (`.png` hoặc `.jpg`) và dán vào tệp **[`work/LAB-11.md`](../work/LAB-11.md)**.
 
 ---
 
@@ -190,6 +190,6 @@ Vẽ thêm **kịch bản Disaster Recovery (DR)** cho hệ thống trên:
 
 ## Tiếp theo
 
-Chúc mừng bạn đã hoàn thành trọn bộ 11 bài LAB (`LAB-00` $\rightarrow$ `LAB-10`)!  
+Chúc mừng bạn đã hoàn thành trọn bộ 12 bài LAB (`LAB-00` $\rightarrow$ `LAB-11`)!  
 Bây giờ bạn đã sẵn sàng chuyển sang phần **Dự án thực tế hoàn chỉnh**:  
-→ **[05 — Capstone Project](../05-capstone-project/README.md)**
+→ **[PHASE B — Capstone Project](../PHASE-B-capstone/README.md)**
