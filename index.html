@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF to JPG Converter — AWS Serverless Lab</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #0f1117;
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            background: #1a1d27;
+            border: 1px solid #2d3148;
+            border-radius: 16px;
+            padding: 48px 40px;
+            width: 100%;
+            max-width: 520px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            font-size: 40px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 22px;
+            font-weight: 700;
+            text-align: center;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 32px;
+        }
+
+        .upload-zone {
+            border: 2px dashed #2d3148;
+            border-radius: 12px;
+            padding: 36px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #12151e;
+        }
+
+        .upload-zone:hover,
+        .upload-zone.drag-over {
+            border-color: #6366f1;
+            background: #1a1d2e;
+        }
+
+        .upload-zone input {
+            display: none;
+        }
+
+        .upload-icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .upload-zone p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .upload-zone p strong {
+            color: #a5b4fc;
+        }
+
+        .file-info {
+            margin-top: 16px;
+            background: #0f1117;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 13px;
+            color: #94a3b8;
+            display: none;
+        }
+
+        .file-info.show {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .file-info span {
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .progress-wrap {
+            margin-top: 20px;
+            display: none;
+        }
+
+        .progress-wrap.show {
+            display: block;
+        }
+
+        .progress-bar-bg {
+            background: #1e2235;
+            border-radius: 999px;
+            height: 8px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+            border-radius: 999px;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .progress-label {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 6px;
+        }
+
+        .btn {
+            margin-top: 24px;
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover:not(:disabled) {
+            opacity: 0.85;
+        }
+
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 14px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .status.show {
+            display: block;
+        }
+
+        .status.success {
+            background: #052e16;
+            color: #4ade80;
+            border: 1px solid #166534;
+        }
+
+        .status.error {
+            background: #2d0a0a;
+            color: #f87171;
+            border: 1px solid #7f1d1d;
+        }
+
+        .status.info {
+            background: #0c1a3a;
+            color: #60a5fa;
+            border: 1px solid #1e3a8a;
+        }
+
+        /* CSS cho thư viện ảnh */
+        .gallery {
+            margin-top: 24px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 16px;
+            display: none;
+        }
+
+        .gallery.show {
+            display: grid;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid #2d3148;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        .spinner {
+            margin-top: 20px;
+            text-align: center;
+            color: #a5b4fc;
+            font-size: 14px;
+            display: none;
+        }
+
+        .spinner.show {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <div class="logo">📄➜🖼️</div>
+        <h1>PDF to JPG Converter</h1>
+        <p class="subtitle">Upload file PDF — hệ thống tự động convert từng trang sang ảnh JPG</p>
+
+        <div class="upload-zone" id="uploadZone">
+            <input type="file" id="fileInput" accept=".pdf">
+            <div class="upload-icon">☁️</div>
+            <p><strong>Kéo thả file PDF vào đây</strong></p>
+            <p>hoặc click để chọn file</p>
+        </div>
+
+        <div class="file-info" id="fileInfo">
+            <span>📎</span>
+            <span id="fileName"></span>
+            <span id="fileSize" style="color:#475569;flex:0 0 auto"></span>
+        </div>
+
+        <div class="progress-wrap" id="progressWrap">
+            <div class="progress-bar-bg">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="progress-label" id="progressLabel">Đang upload...</div>
+        </div>
+
+        <button class="btn" id="uploadBtn" disabled>Chọn file PDF để bắt đầu</button>
+
+        <div class="status" id="status"></div>
+
+        <div class="spinner" id="loadingSpinner">⏳ Đang chờ hệ thống xử lý PDF...</div>
+        <div class="gallery" id="imageGallery"></div>
+    </div>
+
+    <script>
+        // ⚠️ THAY BẰNG API GATEWAY INVOKE URL CỦA BẠN
+        const API_URL = 'https://f3y408fro9.execute-api.ap-southeast-1.amazonaws.com';
+
+        const zone = document.getElementById('uploadZone');
+        const input = document.getElementById('fileInput');
+        const btn = document.getElementById('uploadBtn');
+        const fileInfo = document.getElementById('fileInfo');
+        const fileName = document.getElementById('fileName');
+        const fileSize = document.getElementById('fileSize');
+        const progressWrap = document.getElementById('progressWrap');
+        const progressBar = document.getElementById('progressBar');
+        const progressLabel = document.getElementById('progressLabel');
+        const status = document.getElementById('status');
+        const imageGallery = document.getElementById('imageGallery');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+
+        let selectedFile = null;
+        let pollingInterval = null;
+
+        zone.addEventListener('click', () => input.click());
+        zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
+        zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+        zone.addEventListener('drop', e => {
+            e.preventDefault();
+            zone.classList.remove('drag-over');
+            const file = e.dataTransfer.files[0];
+            if (file) handleFile(file);
+        });
+        input.addEventListener('change', () => { if (input.files[0]) handleFile(input.files[0]); });
+
+        function handleFile(file) {
+            if (!file.name.toLowerCase().endsWith('.pdf')) {
+                showStatus('error', '❌ Chỉ chấp nhận file PDF!');
+                return;
+            }
+            selectedFile = file;
+            fileName.textContent = file.name;
+            fileSize.textContent = formatBytes(file.size);
+            fileInfo.classList.add('show');
+            btn.disabled = false;
+            btn.textContent = '🚀 Upload và Convert';
+            hideStatus();
+
+            // Reset gallery
+            imageGallery.innerHTML = '';
+            imageGallery.classList.remove('show');
+            loadingSpinner.classList.remove('show');
+            if (pollingInterval) clearInterval(pollingInterval);
+        }
+
+        btn.addEventListener('click', async () => {
+            if (!selectedFile) return;
+            btn.disabled = true;
+            btn.textContent = 'Đang xử lý...';
+            progressWrap.classList.add('show');
+            setProgress(5, 'Đang lấy Upload URL...');
+            showStatus('info', '⏳ Đang kết nối với hệ thống...');
+
+            try {
+                // Bước 1: Gọi API Gateway lấy Pre-signed URL
+                const res = await fetch(`${API_URL}/presign?filename=${encodeURIComponent(selectedFile.name)}`);
+                if (!res.ok) throw new Error(`API lỗi: ${res.status}`);
+                const { uploadUrl } = await res.json();
+
+                setProgress(20, 'Đang upload file PDF lên S3...');
+                showStatus('info', '📤 Đang upload...');
+
+                // Bước 2: Upload thẳng lên S3 bằng Pre-signed URL
+                await uploadWithProgress(uploadUrl, selectedFile);
+
+                setProgress(100, 'Hoàn tất!');
+                showStatus('success', `✅ Upload thành công! Đang chờ ảnh trả về...`);
+                btn.textContent = '✅ Upload thành công';
+
+                // Bắt đầu Polling lấy ảnh
+                loadingSpinner.classList.add('show');
+                startPollingImages(selectedFile.name);
+
+            } catch (err) {
+                console.error(err);
+                setProgress(0, '');
+                progressWrap.classList.remove('show');
+                showStatus('error', `❌ Lỗi: ${err.message}`);
+                btn.disabled = false;
+                btn.textContent = '🔄 Thử lại';
+            }
+        });
+
+        function startPollingImages(filename) {
+            let attempts = 0;
+            pollingInterval = setInterval(async () => {
+                attempts++;
+                try {
+                    const res = await fetch(`${API_URL}/images?filename=${encodeURIComponent(filename)}`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data.images && data.images.length > 0) {
+                            // Có ảnh rồi, dừng polling
+                            clearInterval(pollingInterval);
+                            loadingSpinner.classList.remove('show');
+                            displayImages(data.images);
+                            showStatus('success', `🎉 Hệ thống đã xử lý xong ${data.images.length} trang!`);
+                        }
+                    }
+                } catch (e) { console.error("Lỗi khi kiểm tra ảnh", e); }
+
+                // Timeout sau 2 phút (40 lần * 3 giây)
+                if (attempts > 40) {
+                    clearInterval(pollingInterval);
+                    loadingSpinner.classList.remove('show');
+                    showStatus('error', '⏳ Đã hết thời gian chờ, vui lòng kiểm tra lại sau.');
+                }
+            }, 3000); // Mỗi 3 giây hỏi 1 lần
+        }
+
+        function displayImages(imageUrls) {
+            imageGallery.innerHTML = '';
+            imageUrls.forEach(url => {
+                const img = document.createElement('img');
+                img.src = url;
+                imageGallery.appendChild(img);
+            });
+            imageGallery.classList.add('show');
+        }
+
+        function uploadWithProgress(url, file) {
+            return new Promise((resolve, reject) => {
+                const xhr = new XMLHttpRequest();
+                xhr.upload.onprogress = e => {
+                    if (e.lengthComputable) {
+                        const pct = Math.round(20 + (e.loaded / e.total) * 78);
+                        setProgress(pct, `Đang upload... ${pct}%`);
+                    }
+                };
+                xhr.onload = () => xhr.status < 400 ? resolve() : reject(new Error(`Upload thất bại (${xhr.status})`));
+                xhr.onerror = () => reject(new Error('Lỗi kết nối mạng'));
+                xhr.open('PUT', url);
+                xhr.setRequestHeader('Content-Type', 'application/pdf');
+                xhr.send(file);
+            });
+        }
+
+        function setProgress(pct, label) {
+            progressBar.style.width = pct + '%';
+            progressLabel.textContent = label;
+        }
+
+        function showStatus(type, msg) {
+            status.className = `status show ${type}`;
+            status.style.whiteSpace = 'pre-line';
+            status.textContent = msg;
+        }
+
+        function hideStatus() { status.className = 'status'; }
+
+        function formatBytes(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+    </script>
+</body>
+
+</html>
